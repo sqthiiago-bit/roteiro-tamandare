@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Roteiro Tamandaré 2027</title>
-<meta name="claude:search" content="App de viagem em grupo para oito dias por Tamandaré, Carneiros, Maragogi, Porto de Galinhas e Olinda no Réveillon. Cada dia é um cartaz em estilo de cordel, com marés, horários, sugestões e plano B. Cada dia indica as melhores praias perto do roteiro no horário da maré. Há um roteiro pelas igrejas barrocas de Olinda, onde comer caranguejo, reservas e lista da mala. Também: itinerário, guia, travel planner.">
+<meta name="claude:search" content="App de viagem em grupo para oito dias por Tamandaré, Carneiros, Maragogi, Porto de Galinhas e Olinda no Réveillon. Cada dia é um cartaz em estilo de cordel, com marés, horários, sugestões e plano B. Cada dia indica as melhores praias perto do roteiro no horário da maré e abre a pasta de fotos do grupo. Há um roteiro pelas igrejas barrocas de Olinda, onde comer caranguejo, reservas e lista da mala. Também: itinerário, guia, travel planner.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-title" content="Tamandaré">
 <meta name="robots" content="noindex">
@@ -64,6 +64,7 @@ button,input,select{font:600 16px Figtree,system-ui,sans-serif;color:inherit}but
 .tip{padding:16px;border-radius:8px;background:var(--card);margin-top:12px}.tip.y{background:var(--day);color:var(--k)}.tip h3{margin-bottom:5px}
 .eat{list-style:none;margin:10px 0 22px;padding:0}.eat li{padding:9px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}.eat b{display:block}
 #addf{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:8px;margin:0 0 30px;max-width:640px}
+#ph{margin-top:22px}#ph h3{margin-bottom:6px}#ph .btn{display:inline-flex;align-items:center;text-decoration:none;margin:10px 0 8px}#ph small{display:block;font-size:14px}
 @media(max-width:760px){#day{grid-template-columns:minmax(0,1fr)}#addf{grid-template-columns:96px minmax(0,1fr)}#addf .btn{grid-column:1/-1}}
 </style>
 <div class="in"><div id="day" role="tabpanel"></div>
@@ -195,6 +196,7 @@ const PR=[
 [['Manhã','Praia dos Carneiros','Tamandaré','Quase toda protegida por recifes e pelo rio: a melhor para a maré cheia da manhã.'],['14h30 às 16h','Praia de Tamandaré','Tamandaré','Maré mínima às 15h12, mas com 0,70 m as piscinas aparecem pouco.']],
 [['Manhã','Praia de Tamandaré','Tamandaré','Maré cheia às 10h e mar calmo perto da hospedagem. As piscinas não aparecem hoje.'],['16h','Praia do Forte','Tamandaré','Maré mais baixa do dia, às 16h21, com a faixa de areia maior para as fotos.']],
 [['7h30','Praia de Tamandaré','Tamandaré','Maré enchendo depois da mínima das 5h02. Mar calmo pelos recifes para o último mergulho.']]];
+const GD='https://drive.google.com/drive/folders/',FA='1_e7diOI7QG7DeHjPSZ_BNR16onV6kA4n',FD=['1UC4pcyDf58_83UgV0Ir3SBRPnLf35vzK','1vTntWqMseMXhxdidwpgQQfduZNnCpYT1','1MeU5fNufEo_NSL-2ZgVuBOemSC2nvBRN','1dCO42C2A4eO0l85liBdyDkT60Oa-EVFI','172nhgj6Gva9pRkcqlWE1Cg4DccmEWcMt','1XXeHC0Qvf7q-5VoFGT4bsdECpJFF_OCV','1adpo2MogejxUX6R0YnSjKU0FXd4xFy6a','15JnHqUXo5dEx6e-IH6UUUnJ0i_pybLjF'];
 $('stops').innerHTML=[
 ['13h45','Igreja do Carmo','Começou em 1580 e é tida como a primeira igreja carmelita das Américas. Foi reerguida depois do incêndio.','Reparem na fachada no alto da colina, isolada como um cenário.'],
 ['14h15','Convento de São Francisco','De 1585, é o primeiro convento franciscano do Brasil.','Olhem os azulejos portugueses: eles contam a vida de São Francisco, cena a cena.'],
@@ -220,7 +222,7 @@ const day=()=>{const o=D[k],mine=adds.filter(a=>a.d===k);
 $('day').innerHTML=`<div>${o.m==null?'':`<div class="tide"><b>${f(o.m)} m</b><span>Maré mínima às ${o.h}</span><i style="--w:${o.m/.9*100}%"></i><small>${o.m<=.5?'Boa para piscina natural.':'Acima de 0,5 m, marca vermelha: piscina natural em risco.'}</small></div>`}
 <h3>O dia</h3><ol>${o.p.map(a=>`<li><b>${a[0]}</b><span>${a[1]}</span></li>`).join('')}${mine.map(a=>`<li><b>${esc(a.h)||'Extra'}</b><span>${esc(a.t)}</span><button data-x="${esc(a.id)}">Tirar</button></li>`).join('')}</ol>
 <h3 style="margin-top:14px">Praias pela maré</h3><ul class="eat">${PR[k].map(a=>`<li><b>${a[0]}: ${map([a[1],a[2]])}</b>${a[3]}</li>`).join('')}</ul><p style="font-size:14px;margin-top:-12px">Marés da tábua da Marinha para o Porto de Suape, o mais perto de Tamandaré.</p></div>
-<div><h3>Onde comer</h3><ul class="eat">${o.e.map(eat).join('')}</ul><div class="tip y"><h3>Sugestão</h3>${o.s}</div><div class="tip"><h3>Plano B</h3>${o.b}</div></div>`};
+<div><h3>Onde comer</h3><ul class="eat">${o.e.map(eat).join('')}</ul><div class="tip y"><h3>Sugestão</h3>${o.s}</div><div class="tip"><h3>Plano B</h3>${o.b}</div><section id="ph"><h3>Fotos do dia</h3><p>Cada um envia as fotos do dia na pasta do grupo, e todos veem e baixam ali.</p><a class="btn" target="_blank" rel="noopener" href="${GD}${FD[k]}">Abrir as fotos do dia ${o.d}</a><small>Para enviar, entre com uma conta Google. Quem tiver o link da pasta pode ver, enviar e apagar fotos. <a target="_blank" rel="noopener" href="${GD}${FA}">Todas as fotos da viagem</a></small></section></div>`};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const go=(n,mv)=>{k=n;document.documentElement.style.setProperty('--day',D[n].c);
 [...$('strip').children].forEach((b,i)=>{b.setAttribute('aria-selected',i===n);b.tabIndex=i===n?0:-1});
