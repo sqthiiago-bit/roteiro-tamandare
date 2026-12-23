@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Roteiro Tamandaré 2027</title>
-<meta name="claude:search" content="App de viagem em grupo para oito dias por Tamandaré, Carneiros, Maragogi, Porto de Galinhas e Olinda no Réveillon. Cada dia é um cartaz em estilo de cordel, com marés, horários, sugestões e plano B. Cada dia indica as melhores praias perto do roteiro no horário da maré e abre a pasta de fotos do grupo. Há um roteiro pelas igrejas barrocas de Olinda, onde comer caranguejo, reservas e lista da mala. Também: itinerário, guia, travel planner.">
+<meta name="claude:search" content="App de viagem em grupo para oito dias por Tamandaré, Carneiros, Maragogi, Porto de Galinhas e Olinda no Réveillon. Cada dia é um cartaz em estilo de cordel, com marés, horários, sugestões e plano B. Cada dia indica as melhores praias perto do roteiro no horário da maré e abre a pasta de fotos do grupo, também pelo botão de câmera no topo, que tira a foto e já salva na pasta do dia. Há um roteiro pelas igrejas barrocas de Olinda, onde comer caranguejo, reservas e lista da mala. Também: itinerário, guia, travel planner.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-title" content="Tamandaré">
 <meta name="robots" content="noindex">
@@ -29,8 +29,21 @@ button,input,select{font:600 16px Figtree,system-ui,sans-serif;color:inherit}but
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px 14px}
 .top h1{font-size:clamp(23px,5vw,34px)}
 #count{flex:none;padding:7px 12px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px}
+.hd{display:flex;align-items:center;gap:8px;flex:none}
+#cam{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:2px solid var(--ink);border-radius:8px;background:var(--day);color:#17110f;font-weight:700;font-size:15px}
+#cam svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+#camp{padding-bottom:16px}#camp>div{background:var(--card);border-radius:8px;padding:16px}
+#camp h2{font-size:24px;margin-bottom:6px}#camp p{font-size:15px}
+#camp .btn{display:inline-flex;align-items:center;text-decoration:none;margin:12px 0}
+#camd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#camd a{display:flex;flex-direction:column;align-items:center;padding:8px 0;border-radius:8px;background:var(--bg);text-decoration:none;font-size:13px;line-height:1.25;min-height:52px}#camd b{font:400 19px/1.1 "Alfa Slab One",serif}
+#capb{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}#capb .btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer}#capb .btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}#capb .alt{background:var(--bg);color:var(--ink)}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}#capb label{position:relative}
+#capf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:12px 0 4px}
+@media(max-width:420px){.top h1{font-size:21px}#cam span{display:none}}
 </style>
-<header class="in top"><h1>Tamandaré em oito dias</h1><span id="count">25/12, 10h</span></header>
+<header class="in top"><h1>Tamandaré em oito dias</h1><div class="hd"><button id="cam" type="button" aria-expanded="false" aria-controls="camp" aria-label="Fotos da viagem"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg><span>Fotos</span></button><span id="count">25/12, 10h</span></div></header>
+<section id="camp" class="in" hidden></section>
 
 <style>
 #rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:max(16px,calc(50vw - 230px))}
@@ -222,7 +235,7 @@ const day=()=>{const o=D[k],mine=adds.filter(a=>a.d===k);
 $('day').innerHTML=`<div>${o.m==null?'':`<div class="tide"><b>${f(o.m)} m</b><span>Maré mínima às ${o.h}</span><i style="--w:${o.m/.9*100}%"></i><small>${o.m<=.5?'Boa para piscina natural.':'Acima de 0,5 m, marca vermelha: piscina natural em risco.'}</small></div>`}
 <h3>O dia</h3><ol>${o.p.map(a=>`<li><b>${a[0]}</b><span>${a[1]}</span></li>`).join('')}${mine.map(a=>`<li><b>${esc(a.h)||'Extra'}</b><span>${esc(a.t)}</span><button data-x="${esc(a.id)}">Tirar</button></li>`).join('')}</ol>
 <h3 style="margin-top:14px">Praias pela maré</h3><ul class="eat">${PR[k].map(a=>`<li><b>${a[0]}: ${map([a[1],a[2]])}</b>${a[3]}</li>`).join('')}</ul><p style="font-size:14px;margin-top:-12px">Marés da tábua da Marinha para o Porto de Suape, o mais perto de Tamandaré.</p></div>
-<div><h3>Onde comer</h3><ul class="eat">${o.e.map(eat).join('')}</ul><div class="tip y"><h3>Sugestão</h3>${o.s}</div><div class="tip"><h3>Plano B</h3>${o.b}</div><section id="ph"><h3>Fotos do dia</h3><p>Cada um envia as fotos do dia na pasta do grupo, e todos veem e baixam ali.</p><a class="btn" target="_blank" rel="noopener" href="${GD}${FD[k]}">Abrir as fotos do dia ${o.d}</a><small>Para enviar, entre com uma conta Google. Quem tiver o link da pasta pode ver, enviar e apagar fotos. <a target="_blank" rel="noopener" href="${GD}${FA}">Todas as fotos da viagem</a></small></section></div>`};
+<div><h3>Onde comer</h3><ul class="eat">${o.e.map(eat).join('')}</ul><div class="tip y"><h3>Sugestão</h3>${o.s}</div><div class="tip"><h3>Plano B</h3>${o.b}</div><section id="ph"><h3>Fotos do dia</h3><p>Cada um envia as fotos do dia na pasta do grupo, e todos veem e baixam ali.</p><a class="btn" target="_blank" rel="noopener" href="${GD}${FD[k]}">Abrir as fotos do dia ${o.d}</a><small>Para enviar, entre com uma conta Google. Quem tiver o link da pasta pode ver, enviar e apagar fotos. <a target="_blank" rel="noopener" href="${GD}${FA}">Todas as fotos da viagem</a></small></section></div>`;if(!$('camp').hidden)camp()};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const go=(n,mv)=>{k=n;document.documentElement.style.setProperty('--day',D[n].c);
 [...$('strip').children].forEach((b,i)=>{b.setAttribute('aria-selected',i===n);b.tabIndex=i===n?0:-1});
@@ -247,6 +260,21 @@ $('day').onclick=e=>{const x=e.target.dataset?.x;if(x)save(()=>db.doc('extras/'+
 db={doc:p=>{const[c,i]=p.split('/');return{set:async d=>{if(c==='checks'){S[i]=d.v;keep()}else{X[i]=d;say2()}},delete:async()=>{delete X[i];say2()}}}};
 adds=Object.entries(X).map(([id,d])=>({...d,id}))}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* ---- câmera ---- */
+const UP='',CK='tamandare-codigo',prev=location.hostname!=='sqthiiago-bit.github.io';
+let code='';try{code=localStorage.getItem(CK)||''}catch{}
+const shrink=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const z=Math.min(1,2000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*z);c.height=Math.round(im.height*z);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.85)};im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u});
+const b64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(b)});
+const up=async fs=>{const dia='d'+D[k].d;if(!UP&&!prev){$('capr').innerHTML=`<p>O envio direto para a pasta ainda está sendo ligado. Por enquanto, salve a foto no celular e envie pela pasta do dia.</p><p>${fs.map((f,i)=>`<a class="btn alt" href="${URL.createObjectURL(f)}" download="${esc(f.name||`tamandare-dia${D[k].d}-${i+1}.jpg`)}">Salvar ${fs.length>1?`foto ${i+1}`:'a foto'}</a>`).join(' ')} <a class="btn" target="_blank" rel="noopener" href="${GD}${FD[k]}">Abrir a pasta do dia ${D[k].d}</a></p>`;return}let n=0,e=0,bad=0;for(const f of fs){say(`Enviando ${n+e+1} de ${fs.length}...`);try{const b=await shrink(f);if(!UP){n++;continue}
+const r=await fetch(UP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({codigo:code,dia,foto:await b64(b)})}),j=await r.json();if(j.ok)n++;else{e++;if(j.erro==='codigo')bad=1}}catch{e++}}
+if(bad){code='';try{localStorage.removeItem(CK)}catch{}camp()}
+say(!UP?'Prévia: aqui a foto não é enviada.':bad?'Código do grupo errado. Digite de novo.':e?`${n} enviada(s) e ${e} não. Confira a internet.`:n>1?`${n} fotos salvas na pasta do dia ${D[k].d}.`:`Foto salva na pasta do dia ${D[k].d}.`)};
+const capUI=()=>UP&&!code?`<form id="capf"><input class="field" id="capk" autocomplete="off" autocapitalize="none" aria-label="Código do grupo" placeholder="Código do grupo para enviar"><button class="btn">Entrar</button></form>`:`<div id="capb"><label class="btn"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg>Tirar foto<input type="file" id="capc" class="vh" accept="image/*" capture="environment"></label><label class="btn alt">Da galeria<input type="file" id="capg" class="vh" accept="image/*" multiple></label></div><p>${UP||prev?`A foto vai direto para a pasta do dia ${D[k].d}. Tirada por aqui, ela pode não ficar na galeria do celular.`:`Por enquanto, depois de tirar a foto, o app mostra como salvar no celular e abre a pasta do dia ${D[k].d} para enviar.`}</p><div id="capr"></div>`;
+const capBind=()=>{const f=$('capf');if(f)f.onsubmit=e=>{e.preventDefault();const v=$('capk').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');if(!v)return;code=v;try{localStorage.setItem(CK,v)}catch{}camp()};
+for(const i of['capc','capg']){const x=$(i);if(x)x.onchange=e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)up(fs)}}};
+const camp=()=>{$('camp').innerHTML=`<div><h2>Fotos da viagem</h2>${capUI()}<p>Toque num dia para ver, enviar e baixar as fotos do grupo. Para enviar pelo Drive, entre com uma conta Google.</p><a class="btn" target="_blank" rel="noopener" href="${GD}${FD[k]}">Fotos do dia ${D[k].d}</a><div id="camd">${D.map((o,i)=>`<a target="_blank" rel="noopener" href="${GD}${FD[i]}">${o.w}<b>${o.d}</b></a>`).join('')}</div><p style="margin-top:12px"><a target="_blank" rel="noopener" href="${GD}${FA}">Todas as fotos da viagem</a></p></div>`;capBind()};
+$('cam').onclick=()=>{const o=$('camp').hidden;if(o)camp();$('camp').hidden=!o;$('cam').setAttribute('aria-expanded',o)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('camp').hidden){$('camp').hidden=true;$('cam').setAttribute('aria-expanded',false);$('cam').focus()}});
 /* ---- navegação ---- */
 const T=['roteiro','comer','avisos-gerais','mala'];
 const tab=()=>{const h=T.includes(location.hash.slice(1))?location.hash.slice(1):T[0];T.forEach((t,i)=>{$('v-'+t).hidden=t!==h;const a=$('nav').querySelectorAll('a')[i];t===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});if(h===T[0])go(k,2);scrollTo(0,0)};
