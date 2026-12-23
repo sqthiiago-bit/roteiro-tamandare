@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Roteiro Tamandaré 2027</title>
+<meta name="claude:search" content="App de viagem em grupo para oito dias por Tamandaré, Carneiros, Maragogi, Porto de Galinhas e Olinda no Réveillon. Cada dia é um cartaz em estilo de cordel, com marés, horários, sugestões e plano B. Há um roteiro pelas igrejas barrocas de Olinda, onde comer caranguejo, reservas e lista da mala. Também: itinerário, guia, travel planner.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-title" content="Tamandaré">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffc52e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15110f);--ink:light-dark(#17110f,#fbf4ea);--card:light-dark(#f3efe9,#241d1a);--line:light-dark(#17110f,#6b5d55);--day:#ffc52e;--k:#17110f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:"Alfa Slab One",Rockwell,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,5vw,38px)}h3{font-size:20px}p{margin:0}a{color:inherit;text-underline-offset:3px}
+.in{max-width:1000px;margin:auto;padding-inline:max(4vw,16px)}
+button,input,select{font:600 16px Figtree,system-ui,sans-serif;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #e9463c;outline-offset:3px}[hidden]{display:none!important}
+.btn{min-height:46px;padding:0 20px;border:2px solid var(--k);border-radius:8px;background:var(--day);color:var(--k);font-weight:700}
+.field{min-height:46px;width:100%;padding:0 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px 14px}
+.top h1{font-size:clamp(23px,5vw,34px)}
+#count{flex:none;padding:7px 12px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px}
+</style>
+<header class="in top"><h1>Tamandaré em oito dias</h1><span id="count">25/12, 10h</span></header>
+
+<style>
+#rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:max(16px,calc(50vw - 230px))}
+#rail::-webkit-scrollbar{display:none}
+.poster{flex:0 0 min(86vw,460px);scroll-snap-align:center;background:var(--c);color:var(--k);border:3px solid var(--k);border-radius:6px;padding:16px 16px 0;display:flex;flex-direction:column}
+:root[data-theme=dark] .poster{border-color:#000}
+.poster div{display:flex;gap:14px;align-items:flex-start;min-height:92px;padding-bottom:12px}
+.poster b{flex:none;font:400 52px/.82 "Alfa Slab One",Rockwell,serif}
+.poster h2{font-size:clamp(23px,6.4vw,29px)}.poster p{font-weight:700;font-size:15px;margin-top:5px}
+.poster svg{display:block;width:calc(100% + 32px);margin:auto -16px 0;border-top:3px solid var(--k)}
+#strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-top:18px}
+#strip button{display:flex;flex-direction:column;align-items:center;gap:0;border:0;border-radius:8px;padding:7px 0;background:var(--card);font-size:13px;line-height:1.25;min-height:58px}
+#strip b{font:400 20px/1.1 "Alfa Slab One",serif}
+#strip [aria-selected=true]{background:var(--day);color:var(--k)}
+</style>
+<main>
+<section id="v-roteiro">
+<div id="rail" aria-label="Cartazes dos dias"></div>
+<div class="in"><div id="strip" role="tablist" aria-label="Dias"></div></div>
+
+<style>
+#day{display:grid;grid-template-columns:1.15fr 1fr;gap:30px 48px;padding-block:28px 8px}
+.tide{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;padding:14px 16px;background:var(--card);border-radius:8px;margin-bottom:24px}
+.tide b{font:400 26px/1 "Alfa Slab One",serif}.tide i{grid-column:1/-1;height:12px;border-radius:9px;background:linear-gradient(90deg,var(--ink) var(--w),transparent 0),var(--bg);position:relative}
+.tide i:after{content:"";position:absolute;left:55.5%;top:-4px;height:20px;border-left:3px solid #e9463c}.tide small{grid-column:1/-1;font-size:14px}
+#day ol{list-style:none;margin:14px 0 0;padding:0}
+#day ol li{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:34px;padding-bottom:18px}
+#day ol li:before{content:"";position:absolute;left:83px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--day);border:2px solid var(--ink)}
+#day ol li:not(:last-child):after{content:"";position:absolute;left:88px;top:19px;bottom:-7px;border-left:2px solid var(--ink)}
+#day ol b{text-align:right}#day ol button{border:0;background:none;padding:0 6px;font-size:14px;text-decoration:underline;align-self:start;min-height:28px}
+.tip{padding:16px;border-radius:8px;background:var(--card);margin-top:12px}.tip.y{background:var(--day);color:var(--k)}.tip h3{margin-bottom:5px}
+.eat{list-style:none;margin:10px 0 22px;padding:0}.eat li{padding:9px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}.eat b{display:block}
+#addf{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:8px;margin:0 0 30px;max-width:640px}
+@media(max-width:760px){#day{grid-template-columns:minmax(0,1fr)}#addf{grid-template-columns:96px minmax(0,1fr)}#addf .btn{grid-column:1/-1}}
+</style>
+<div class="in"><div id="day" role="tabpanel"></div>
+<h3 style="margin-bottom:10px">Acrescentar a este dia</h3>
+<form id="addf"><input class="field" id="ah" maxlength="10" placeholder="Hora" aria-label="Hora"><input class="field" id="at" maxlength="120" placeholder="O que vamos fazer" aria-label="O que vamos fazer" required><button class="btn">Adicionar</button></form></div>
+
+<style>
+#olinda{background:#ff9f45;color:#17110f;border-block:3px solid #17110f;padding-block:36px;margin-top:10px}
+#olinda .in>p{margin:10px 0 24px;max-width:62ch}
+#olinda ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+#olinda li{background:#fff;border:3px solid #17110f;border-radius:6px;padding:16px}
+#olinda li b{display:block;font-weight:700;margin-bottom:4px}#olinda li p{margin-top:8px}#olinda li em{display:block;margin-top:10px;font-style:normal;padding-top:10px;border-top:2px dashed #17110f}
+</style>
+<section id="olinda" hidden><div class="in"><h2>Olinda a pé: igrejas barrocas e história</h2>
+<p>Olinda foi fundada em 1535, saqueada e incendiada pelos holandeses em 1631 e reconstruída depois. Por isso, muitas igrejas de origem quinhentista têm hoje interior barroco. O centro histórico é Patrimônio Mundial desde 1982. A ordem abaixo sobe primeiro e desce no fim.</p>
+<ol id="stops"></ol></div></section>
+</section>
+
+<style>
+.view{padding-block:12px 20px}.view>p{margin:10px 0 22px;max-width:62ch}
+#crab{background:#f0544a;color:#17110f;border-block:3px solid #17110f}
+#crab .in{display:grid;grid-template-columns:1fr 1.15fr;gap:20px 44px;align-items:center;padding-block:26px}
+#crab p{margin-top:10px}#crab svg{width:100%;display:block}
+#food{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:8px 44px}
+#food h3{margin-top:18px}
+@media(max-width:760px){#crab .in{grid-template-columns:minmax(0,1fr)}#crab svg{max-height:230px}}
+</style>
+<section id="v-comer" hidden>
+<div id="crab"><div class="in"><svg viewBox="0 0 400 230" id="crabart" aria-hidden="true"></svg><div>
+<h2>O caranguejo tem que ser antes da virada</h2>
+<p><b>Dia 28, em Carneiros:</b> casquinha e patolas no Bora Bora, ou casquinha no JOBAR.</p>
+<p><b>Dia 30, dia livre:</b> caranguejo inteiro no pirão. Liguem de manhã para saber quem tem fresco.</p>
+<p>Em Pernambuco, o defeso do caranguejo-uçá começa em janeiro, com períodos em que a venda é proibida. Não achei as datas de 2027.</p></div></div></div>
+<div class="in view"><h2>Onde comer em cada parada</h2><p>Toque no nome para abrir no mapa. Nos feriados o horário muda: liguem antes.</p><div id="food"></div></div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px 52px}
+.ck label{display:flex;gap:14px;align-items:center;min-height:50px;padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent);cursor:pointer}
+.ck input{flex:none;width:26px;height:26px;accent-color:#e9463c}.ck input:checked+span{text-decoration:line-through;opacity:.6}
+.n{font-weight:700;margin:6px 0 8px}
+#notef{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px;margin-top:12px}#notef .btn{grid-column:1/-1}
+#notes{list-style:none;margin:16px 0 0;padding:0}#notes li{padding:12px 14px;background:var(--card);border-radius:8px;margin-bottom:8px;display:flex;justify-content:space-between;gap:12px;overflow-wrap:anywhere}
+#notes b{display:block}#notes button{border:0;background:none;text-decoration:underline;font-size:14px;align-self:start}
+#avisos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:16px}#avisos .tip{margin:0}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v-avisos-gerais" class="in view" hidden>
+<h2>Reservas</h2><p class="n" id="n-r"></p><div class="ck" id="l-r"></div><p style="font-size:15px">As marcações e as atividades que você acrescentar ficam salvas só neste aparelho.</p>
+<h2 style="margin-top:36px">Bom saber</h2><div id="avisos">
+<div class="tip"><h3>Carneiros cheia</h3>Festival privado de 26/12 a 2/1, com a virada das 20h às 8h. Saiam cedo.</div>
+<div class="tip"><h3>Virada em Tamandaré</h3>Até o início de dezembro não havia festa pública divulgada. Perguntem na hospedagem.</div>
+<div class="tip"><h3>Carro em Alagoas</h3>Maragogi fica em outro estado. Confirmem se contrato e seguro valem lá.</div>
+<div class="tip"><h3>Na estrada</h3>Quem dirige não bebe. Incluam um segundo motorista no contrato.</div>
+<div class="tip"><h3>Nos recifes</h3>Não pisem nos corais nem alimentem os peixes.</div>
+<div class="tip"><h3>Maré</h3>Os horários vêm da tabela original. Confirmem com o barqueiro na véspera.</div></div>
+</section>
+
+<section id="v-mala" class="in view" hidden><h2>Sua mala</h2><p class="n" id="n-m"></p><div class="ck" id="l-m"></div>
+<p style="font-size:15px;margin-top:16px">Esta lista é só sua e fica salva neste aparelho.</p></section>
+</main>
+
+<style>
+#nav{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--bg);border-top:3px solid var(--ink);padding-bottom:env(safe-area-inset-bottom,0px)}
+#nav div{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr)}
+#nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 8px;text-decoration:none;font-weight:700;font-size:14px}
+#nav svg{width:46px;height:28px;padding:3px 11px;border-radius:8px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#nav [aria-current] svg{background:var(--day);color:var(--k)}
+#msg{position:fixed;z-index:6;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));max-width:460px;margin:auto;padding:14px 16px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600}
+</style>
+<div id="msg" role="status" hidden></div>
+<nav id="nav" aria-label="Seções"><div>
+<a href="#roteiro"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M18.4 5.6l-2 2M7.6 16.4l-2 2"/><circle cx="12" cy="12" r="4"/></svg>Roteiro</a>
+<a href="#comer"><svg viewBox="0 0 24 24"><path d="M7 3v18M4 3v5a3 3 0 006 0V3M17 21v-7M17 14c-3 0-3-11 0-11z"/></svg>Comer</a>
+<a href="#avisos-gerais"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H10l-5 4v-4H4zM8 9h8M8 12h5"/></svg>Avisos</a>
+<a href="#mala"><svg viewBox="0 0 24 24"><path d="M4 8h16v12H4zM9 8V4h6v4M9 8v12M15 8v12"/></svg>Mala</a></div></nav>
+
+<script>
+{
+const $=i=>document.getElementById(i),K='#17110f',W='#fff';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* ---- gravuras ---- */
+const at=(x,y,s,g,m)=>`<g transform="translate(${x} ${y}) scale(${m?-s:s} ${s})">${g}</g>`;
+const sun=(x,y,r)=>{let o='';for(let i=0;i<18;i++)o+=`<path transform="rotate(${i*20} ${x} ${y})" d="M${x-r*.15} ${y-r*1.15}L${x} ${y-r*(i%2?1.55:1.9)}L${x+r*.15} ${y-r*1.15}z"/>`;return `<g fill="${K}">${o}<circle cx="${x}" cy="${y}" r="${r}"/></g><circle cx="${x}" cy="${y}" r="${r*.72}" fill="none" stroke="${W}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${r*.4}" fill="${W}"/>`};
+const sea=(y,h=260-y)=>{let o=`<rect y="${y}" width="400" height="${h}" fill="${K}"/>`;for(let r=0,v=y+12;v<y+h-4;r++,v+=13)o+=`<path d="M${-40+(r%2)*22} ${v}${'q11-9 22 0t22 0'.repeat(11)}" fill="none" stroke="${W}" stroke-width="${1.6+r*.35}" stroke-dasharray="${60+r*9} 14"/>`;return o};
+const sand=y=>{let o=`<path d="M0 ${y+12}Q120 ${y-10} 240 ${y+4}T400 ${y-4}V260H0z" fill="${W}" stroke="${K}" stroke-width="3"/>`;for(let i=0;i<34;i++)o+=`<path d="M${(i*67)%392+4} ${y+20+(i*29)%(Math.max(8,236-y))}h7" stroke="${K}" stroke-width="2"/>`;return o};
+const palm=`<path d="M-8 0Q-4-70 10-128l9 3Q8-70 10 0z" fill="${K}"/><path d="M-3-14l9 3M-1-34l9 3M1-54l9 3M4-74l8 3M8-94l8 3" stroke="${W}" stroke-width="2.5"/>`+[[-68,-104],[-60,-146],[-14,-176],[54,-172],[92,-140],[84,-98]].map(([x,y])=>`<path d="M14-128Q${x*.45+6} ${y-26} ${x} ${y}Q${x*.5+8} ${y+6} 14-128z" fill="${K}"/><path d="M14-128Q${x*.48+6} ${y-10} ${x*.86} ${y-2}" stroke="${W}" stroke-width="2" fill="none"/>`).join('')+`<circle cx="9" cy="-120" r="6" fill="${K}"/><circle cx="21" cy="-120" r="6" fill="${K}"/>`;
+const sail=`<path d="M-2-104L50-16Q20-6-2-14z" fill="${W}" stroke="${K}" stroke-width="4"/><path d="M6-78l22 38M6-54l16 28" stroke="${K}" stroke-width="2.5"/><path d="M-5-108h5V0h-5z" fill="${K}"/><path d="M-52-8H58L42 10H-38z" fill="${W}" stroke="${K}" stroke-width="4"/><path d="M-40 0H46" stroke="${K}" stroke-width="2.5"/>`;
+const church=(d='')=>`<path d="M-40 0V-78Q-34-84-24-86-18-104 0-110 18-104 24-86 34-84 40-78V0z" fill="${W}" stroke="${K}" stroke-width="4"/><path d="M0-110v-22M-8-124H8" stroke="${K}" stroke-width="5"/><path d="M-11 0v-28a11 11 0 0122 0V0z" fill="${K}"/><path d="M-28-34v-16h10v16zM18-34v-16h10v16z" fill="${K}"/><circle cy="-70" r="8" fill="${K}"/><path d="M-40-58H40M-24-86H24" stroke="${K}" stroke-width="3"/>${d}`;
+const bell=church(`<path d="M-66 0V-104H-40V0zM40 0V-104H66V0z" fill="${W}" stroke="${K}" stroke-width="4"/><path d="M-70-104Q-66-130-53-140-40-130-36-104zM36-104Q40-130 53-140 66-130 70-104z" fill="${K}"/><path d="M-58-72v-10a5 5 0 0110 0v10zM48-72v-10a5 5 0 0110 0v10zM-58-30v-16h10v16zM48-30v-16h10v16z" fill="${K}"/><path d="M-22-94q8-12 16-6M22-94q-8-12-16-6" stroke="${K}" stroke-width="3" fill="none"/>`);
+const fish=`<path d="M-30 0Q0-24 28 0L46-14V14L28 0Q0 24-30 0z" fill="${W}" stroke="${K}" stroke-width="3.5"/><circle cx="-16" cy="-3" r="3" fill="${K}"/><path d="M-4-10q6 10 0 20M8-8q5 8 0 16" stroke="${K}" stroke-width="2.5" fill="none"/>`;
+const bird=`<path d="M-26-6Q-12-16 0 0 12-16 26-6 12-8 0 8-12-8-26-6z" fill="${K}"/>`;
+const crab=`<g fill="none" stroke="${K}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"><path d="M-52 4l-40-14-18 30M-54 18l-40 0-12 32M-48 30l-32 16-4 28M52 4l40-14 18 30M54 18l40 0 12 32M48 30l32 16 4 28"/><path d="M-46-14l-34-26 6-22M46-14l34-26-6-22" stroke-width="12"/></g><path d="M-74-58q-34-10-28-46l18 20 6-30q28 24 4 56zM74-58q34-10 28-46l-18 20-6-30q-28 24-4 56z" fill="${K}"/><path d="M-86-78l8 12M86-78l-8 12" stroke="${W}" stroke-width="3"/><path d="M-62 4Q-54-32 0-32T62 4Q50 48 0 48T-62 4z" fill="${K}"/><path d="M-46 4Q-40-18 0-18T46 4M-34 18q34 22 68 0M-20 6q20 12 40 0" stroke="${W}" stroke-width="3.5" fill="none"/><path d="M-16-30v-16M16-30v-16" stroke="${K}" stroke-width="5"/><circle cx="-16" cy="-48" r="8" fill="${K}"/><circle cx="16" cy="-48" r="8" fill="${K}"/><circle cx="-16" cy="-49" r="3" fill="${W}"/><circle cx="16" cy="-49" r="3" fill="${W}"/>`;
+const plane=`<path d="M-70 4Q-66-10-40-10H44Q66-8 72 4 60 14 40 12H-44Q-64 14-70 4z" fill="${W}" stroke="${K}" stroke-width="4"/><path d="M-62-6l-18-30h16l26 26zM-8 6l-30 42h20l44-42z" fill="${K}"/><path d="M-26 0h8M-8 0h8M10 0h8M28 0h8M48-2h10" stroke="${K}" stroke-width="5"/>`;
+const fire=(x,y,r)=>{let o='';for(let i=0;i<16;i++){const a=i*Math.PI/8,q=i%2?r:r*.7;o+=`<path d="M${x+Math.cos(a)*r*.25} ${y+Math.sin(a)*r*.25}L${x+Math.cos(a)*q} ${y+Math.sin(a)*q}"/><circle cx="${x+Math.cos(a)*(q+6)}" cy="${y+Math.sin(a)*(q+6)}" r="2.6" fill="${K}" stroke="none"/>`}return `<g stroke="${K}" stroke-width="4" stroke-linecap="round">${o}</g>`};
+const ppl=[0,1,2,3].map(i=>at(i*34,0,1,`<circle cy="-46" r="8" fill="${K}"/><path d="M-8 0L-7-34H7L8 0H2L0-16-2 0zM-7-32L-17-${i%2?58:52}M7-32L17-${i%2?50:60}" fill="${K}" stroke="${K}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`)).join('');
+const house=(x,w,h,c)=>`<path d="M${x} 214V${214-h}H${x+w}V214z" fill="${c}" stroke="${K}" stroke-width="4"/><path d="M${x-5} ${214-h}L${x+6} ${198-h}H${x+w-6}L${x+w+5} ${214-h}z" fill="${K}"/><path d="M${x+w*.16} 214v-34h${w*.26}v34zM${x+w*.6} 198v-20h${w*.24}v20z" fill="${K}"/>`;
+const fort=`<path d="M-110 0L-96-56H96L110 0z" fill="${W}" stroke="${K}" stroke-width="4"/><path d="M-96-56v-14h20v14zM-60-56v-14h20v14zM-24-56v-14h20v14zM12-56v-14h20v14zM48-56v-14h20v14z" fill="${K}"/><path d="M-14 0v-26a14 14 0 0128 0V0zM76-56v-30h18v30z" fill="${K}"/><path d="M72-86l13-14 13 14z" fill="${K}"/><path d="M-90-28h50M40-28h50M-94-14h40M54-14h40" stroke="${K}" stroke-width="2.5"/>`;
+const art=[
+sun(300,82,34)+at(120,72,1.05,plane)+at(210,130,.7,bird)+sea(176),
+sun(80,74,30)+sea(134)+at(268,158,1.15,sail)+at(90,214,.9,fish)+at(176,236,.7,fish,1)+at(180,70,.7,bird),
+sun(200,128,44)+sea(148)+at(96,172,.85,sail)+at(300,180,1.05,sail,1),
+sun(92,72,28)+sea(158,50)+sand(206)+at(212,218,1.25,church())+at(338,230,1.12,palm)+at(286,222,.72,palm,1),
+sun(330,66,28)+sea(150,56)+sand(196)+at(188,206,1.15,fort)+at(48,236,1.02,palm),
+sea(206)+at(200,140,1.18,crab),
+fire(94,72,50)+fire(292,62,44)+fire(200,96,30)+sea(170,46)+sand(214)+at(140,248,1.25,ppl),
+at(60,46,.8,bird)+sun(338,58,24)+at(200,196,1.12,bell)+house(6,56,70,'#7cc7f2')+house(66,48,54,'#ffd84d')+house(288,50,60,'#f58fc0')+house(342,54,78,'#9be0c8')+`<rect y="212" width="400" height="48" fill="${K}"/><path d="M0 226h400M0 242h400M30 213v13M90 213v13M150 213v13M210 213v13M270 213v13M330 213v13M60 226v16M120 226v16M180 226v16M240 226v16M300 226v16M360 226v16" stroke="${W}" stroke-width="2"/>`];
+$('crabart').innerHTML=at(200,130,1.15,crab);
+/* ---- roteiro ---- */
+const P={tapera:['Tapera do Sabor','Tamandaré','Pratos regionais e porções grandes, no centro.'],moranga:['Casa da Moranga','Tamandaré','Pratos na moranga. Costuma fechar às segundas.'],mira:['Restaurante Mirapraia','Tamandaré','De frente para o mar.'],divisa:['Restaurante Divisa dos Carneiros','Tamandaré','Frutos do mar na praia, até as 18h.'],bora:['Bora Bora','Carneiros, Tamandaré','Casquinha de caranguejo e patolas, das 8h30 às 17h.'],jobar:['JOBAR','Carneiros, Tamandaré','Casquinha de caranguejo pé na areia.'],
+antunes:['Antunes Beach','Maragogi','Na praia de Antunes, estacionamento pago.'],manoa:['Manoa Beach Club','Maragogi','Beira-mar. Costuma fechar aos domingos.'],
+barca:['Barcaxeira','Porto de Galinhas','Escondidinhos grandes, bons para dividir.'],beiju:['Restaurante Beijupirá','Porto de Galinhas','Peixes e frutos do mar.'],toca:['Toca das Galinhas','Porto de Galinhas','Comida caseira mais em conta.'],
+grill:['Olinda Art & Grill','Olinda','Vista para o centro histórico e o Recife.'],oficina:['Oficina do Sabor','Olinda','Cozinha pernambucana, preço mais alto.'],noca:['Casa de Noca','Olinda','Prato único: carne de sol, queijo e macaxeira.']};
+const D=[
+{w:'Sex',d:25,c:'#ffc52e',m:.22,h:'10h53',t:'Chegada e primeiro mergulho',p:[['10h','Pouso no Recife e retirada do carro'],['11h','Estrada para Tamandaré, cerca de 2 horas'],['13h30','Check-in e almoço'],['15h30','Primeiro banho de mar'],['17h30','Fim de tarde na areia'],['20h','Jantar no centrinho']],e:['tapera','moranga'],s:'Passem no mercado: água, frutas e gelo para os dias de estrada.',b:'Voo atrasou? Almocem no Recife e deixem o mar para o fim da tarde.'},
+{w:'Sáb',d:26,c:'#2fc4bb',m:.28,h:'11h40',t:'Maragogi e Ponta de Mangue',p:[['8h','Saída, cerca de 1 hora de estrada'],['10h','Barco até as piscinas naturais, antes da maré mínima'],['13h30','Almoço pé na areia'],['15h','Ponta de Mangue e Antunes'],['17h','Volta para Tamandaré']],e:['antunes','manoa'],s:'Em quatro, comparem o preço da lancha privativa com o do catamarã.',b:'Barco cancelado? Caminhem pelos bancos de areia de Ponta de Mangue.'},
+{w:'Dom',d:27,c:'#ff7f5c',m:.37,h:'12h29',t:'Porto de Galinhas e Maracaípe',p:[['9h','Saída, pouco mais de 1 hora de estrada'],['11h30','Jangada até as piscinas naturais'],['13h30','Almoço na vila'],['15h','Praia do Cupe'],['16h45','Pôr do sol no Pontal de Maracaípe'],['19h','Centro de Porto e volta']],e:['barca','beiju','toca'],s:'O buggy “ponta a ponta” liga Muro Alto a Maracaípe e pode terminar no pôr do sol.',b:'Mar ruim? Façam a jangada do rio em Maracaípe, melhor com a maré mais alta.'},
+{w:'Seg',d:28,c:'#7cc7f2',m:.48,h:'13h17',t:'Carneiros, Igrejinha e caranguejo',p:[['8h30','Igrejinha cedo, antes dos grupos'],['10h30','Catamarã, lancha ou jet-ski'],['12h30','Bancos de areia, perto da maré mínima'],['14h','Almoço com casquinha de caranguejo e patolas'],['20h','Jantar leve em Tamandaré']],e:['bora','jobar'],s:'A foto do lado de fora da Igrejinha é gratuita, pela praia. O day use é pago.',b:'Praia lotada? Fiquem no JOBAR e caminhem a partir dali.'},
+{w:'Ter',d:29,c:'#9be0c8',m:.6,h:'14h12',t:'Tamandaré e Campas sem pressa',p:[['9h','Praia de Tamandaré'],['12h30','Almoço no Quiosque Pé da Amêndoa'],['14h','Campas, perto da maré mínima'],['16h30','Forte de Tamandaré, se estiver aberto'],['20h','Centrinho']],e:['mira','moranga'],s:'Encomendem hoje o caranguejo de amanhã.',b:'Chuva? Troquem com o dia livre de quarta.'},
+{w:'Qua',d:30,c:'#f0544a',m:.7,h:'15h12',t:'Dia livre e caranguejada',p:[['Manhã','Repetir a praia favorita ou repor um passeio'],['13h','Caranguejo inteiro no pirão'],['16h','Compras para a ceia'],['20h','Noite tranquila: amanhã vai longe']],e:['divisa','jobar','tapera'],s:'Liguem de manhã para confirmar o caranguejo do dia. Se não houver, peçam casquinha no JOBAR.',b:'Chuva? A caranguejada vira o programa do dia.'},
+{w:'Qui',d:31,c:'#f58fc0',m:.77,h:'16h21',t:'Réveillon em Tamandaré',p:[['Manhã','Praia perto da hospedagem'],['15h','Descanso e malas adiantadas'],['20h','Ceia'],['0h','Virada na praia']],e:['mira','tapera'],s:'Combinem um ponto de encontro: o celular pode falhar com a praia cheia.',b:'Sem reserva? Façam a ceia em casa e vão a pé para a praia.'},
+{w:'Sex',d:1,c:'#ff9f45',m:null,t:'Olinda histórica e volta',p:[['7h30','Último mergulho'],['9h30','Check-out'],['10h','Estrada para Olinda'],['12h30','Almoço no centro histórico'],['13h45','Caminhada pelas igrejas barrocas'],['17h15','Fim de tarde no Alto da Sé, com tapioca'],['18h30','Saída para o aeroporto'],['20h30','Devolução do carro com tanque cheio'],['23h','Voo para Brasília']],e:['grill','oficina','noca'],s:'Usem tênis: são ladeiras de pedra. Não deixem malas à vista no carro.',b:'Igrejas fechadas pelo feriado? As fachadas, os mirantes e a Rua do Amparo seguem valendo.'}];
+$('stops').innerHTML=[
+['13h45','Igreja do Carmo','Começou em 1580 e é tida como a primeira igreja carmelita das Américas. Foi reerguida depois do incêndio.','Reparem na fachada no alto da colina, isolada como um cenário.'],
+['14h15','Convento de São Francisco','De 1585, é o primeiro convento franciscano do Brasil.','Olhem os azulejos portugueses: eles contam a vida de São Francisco, cena a cena.'],
+['15h','Catedral da Sé','Fundada por volta de 1540. Dom Hélder Câmara está sepultado aqui. Costuma receber visitas até as 17h.','O terraço tem uma das melhores vistas de Olinda e do Recife.'],
+['15h40','Museu de Arte Sacra','No antigo palácio dos bispos, com imagens e objetos sacros. Às sextas costuma abrir das 10h às 17h.','Comparem os santos esculpidos: o movimento do panejamento é bem barroco.'],
+['16h10','Rua do Amparo e Quatro Cantos','Casario colorido, ateliês e o cruzamento famoso do Carnaval.','Bom trecho para comprar gravura e artesanato.'],
+['16h35','Mosteiro de São Bento','Altar-mor de cedro folheado a ouro, a grande peça barroca da cidade. Já foi exposto em Nova York.','A basílica está em obras, segundo visitantes. Liguem para (81) 3316-3288 e perguntem o que dá para ver.']
+].map(a=>`<li><b>${a[0]}</b><h3>${a[1]}</h3><p>${a[2]}</p><em>${a[3]}</em></li>`).join('');
+const f=n=>n.toFixed(2).replace('.',',');
+const map=a=>`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a[0]+', '+a[1])}">${esc(a[0])}</a>`;
+const eat=k=>`<li><b>${map(P[k])}</b>${P[k][2]}</li>`;
+$('food').innerHTML=[['Tamandaré e Carneiros',['bora','jobar','divisa','mira','tapera','moranga']],['Maragogi',['antunes','manoa']],['Porto de Galinhas',['barca','beiju','toca']],['Olinda',['grill','oficina','noca']]].map(g=>`<div><h3>${g[0]}</h3><ul class="eat">${g[1].map(eat).join('')}</ul></div>`).join('')+'<p style="font-size:14px">Locais: Google Maps, consultado em 22/12/2026.</p>';
+$('rail').innerHTML=D.map((o,i)=>`<article class="poster" style="--c:${o.c}"><div><b>${o.d}</b><span><h2>${o.t}</h2><p>${o.m==null?'Voo às 23h':`Maré mínima às ${o.h}`}</p></span></div><svg viewBox="0 0 400 260" aria-hidden="true">${art[i]}</svg></article>`).join('');
+$('strip').innerHTML=D.map(o=>`<button role="tab" aria-label="${o.w} ${o.d}">${o.w}<b>${o.d}</b></button>`).join('');
+/* ---- estado ---- */
+let S={};try{S=JSON.parse(localStorage.getItem('tamandare'))||{}}catch{}
+const keep=()=>{try{localStorage.setItem('tamandare',JSON.stringify(S))}catch{}};
+let k=0,db=null,adds=[],notes=[],R={},tm;
+const say=t=>{$('msg').textContent=t;$('msg').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('msg').hidden=true,5000)};
+const NO='Não foi possível salvar neste aparelho.';
+const save=async fn=>{if(!db){say('Sem conexão com o grupo. Entre na sua conta Claude para salvar.');return false}try{await fn();return true}catch(e){say(NO);return false}};
+const day=()=>{const o=D[k],mine=adds.filter(a=>a.d===k);
+$('day').innerHTML=`<div>${o.m==null?'':`<div class="tide"><b>${f(o.m)} m</b><span>Maré mínima às ${o.h}</span><i style="--w:${o.m/.9*100}%"></i><small>${o.m<=.5?'Boa para piscina natural.':'Acima de 0,5 m, marca vermelha: piscina natural em risco.'}</small></div>`}
+<h3>O dia</h3><ol>${o.p.map(a=>`<li><b>${a[0]}</b><span>${a[1]}</span></li>`).join('')}${mine.map(a=>`<li><b>${esc(a.h)||'Extra'}</b><span>${esc(a.t)}</span><button data-x="${esc(a.id)}">Tirar</button></li>`).join('')}</ol></div>
+<div><h3>Onde comer</h3><ul class="eat">${o.e.map(eat).join('')}</ul><div class="tip y"><h3>Sugestão</h3>${o.s}</div><div class="tip"><h3>Plano B</h3>${o.b}</div></div>`};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const go=(n,mv)=>{k=n;document.documentElement.style.setProperty('--day',D[n].c);
+[...$('strip').children].forEach((b,i)=>{b.setAttribute('aria-selected',i===n);b.tabIndex=i===n?0:-1});
+$('olinda').hidden=n!==7;day();
+if(mv){const c=$('rail').children[n],r=$('rail');r.scrollTo({left:c.offsetLeft-r.offsetLeft-(r.clientWidth-c.offsetWidth)/2,behavior:mv===2||calm?'auto':'smooth'})}};
+[...$('strip').children].forEach((b,i)=>b.onclick=()=>go(i,1));
+[...$('rail').children].forEach((b,i)=>b.onclick=()=>i!==k&&go(i,1));
+$('strip').onkeydown=e=>{const s={ArrowRight:1,ArrowLeft:-1}[e.key];if(s&&D[k+s]){e.preventDefault();go(k+s,1);$('strip').children[k].focus()}};
+let st;$('rail').addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const r=$('rail'),m=r.getBoundingClientRect().left+r.clientWidth/2;let b=0,q=1e9;[...r.children].forEach((c,i)=>{const z=c.getBoundingClientRect(),x=Math.abs(z.left+z.width/2-m);if(x<q){q=x;b=i}});if(b!==k&&r.clientWidth)go(b)},140)},{passive:true});
+/* ---- listas ---- */
+const L={r:['Carro no aeroporto do Recife, com porta-malas grande','Barco em Maragogi, dia 26','Passeio em Carneiros, dia 28','Ceia ou festa do dia 31','Horário de check-in e check-out','Caranguejo para o dia 30','Igrejas de Olinda abertas no dia 1º'],
+m:['Protetor solar e pós-sol','Repelente','Chapéu e óculos de sol','Sapatilha para os recifes','Máscara de mergulho','Capa à prova d’água para celular','Roupa da virada','CNH e cartão de crédito com limite para a caução','Remédios de uso pessoal','Tênis para as ladeiras de Olinda']};
+const on=i=>i in R?R[i]:!!S[i];
+for(const g in L)$('l-'+g).innerHTML=L[g].map((t,i)=>`<label><input type="checkbox" id="${g+i}"><span>${t}</span></label>`).join('');
+const ticks=()=>{for(const g in L){let c=0;L[g].forEach((_,i)=>{const v=g==='r'?on(g+i):!!S[g+i];$(g+i).checked=v;c+=v});$('n-'+g).textContent=`${c} de ${L[g].length} prontos`}};
+$('l-m').onchange=e=>{S[e.target.id]=e.target.checked;keep();ticks()};
+$('l-r').onchange=async e=>{const i=e.target.id,v=e.target.checked;if(await save(()=>db.doc('checks/'+i).set({v})))R[i]=v;ticks()};
+const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+$('addf').onsubmit=async e=>{e.preventDefault();const t=$('at').value.trim(),n=k;if(t&&await save(()=>db.doc('extras/'+id()).set({d:n,h:$('ah').value.trim(),t,at:Date.now()}))){$('at').value=$('ah').value='';say('Adicionado ao dia.')}};
+$('day').onclick=e=>{const x=e.target.dataset?.x;if(x)save(()=>db.doc('extras/'+x).delete())};
+{const X=S.x??={},say2=()=>{keep();adds=Object.entries(X).map(([id,d])=>({...d,id})).sort((a,b)=>a.at-b.at);day()};
+db={doc:p=>{const[c,i]=p.split('/');return{set:async d=>{if(c==='checks'){S[i]=d.v;keep()}else{X[i]=d;say2()}},delete:async()=>{delete X[i];say2()}}}};
+adds=Object.entries(X).map(([id,d])=>({...d,id}))}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* ---- navegação ---- */
+const T=['roteiro','comer','avisos-gerais','mala'];
+const tab=()=>{const h=T.includes(location.hash.slice(1))?location.hash.slice(1):T[0];T.forEach((t,i)=>{$('v-'+t).hidden=t!==h;const a=$('nav').querySelectorAll('a')[i];t===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});if(h===T[0])go(k,2);scrollTo(0,0)};
+addEventListener('hashchange',tab);
+const now=Date.now(),idx=Math.floor((now-Date.parse('2026-12-25T00:00:00-03:00'))/864e5),end=now>Date.parse('2027-01-01T23:59:00-03:00');
+$('count').textContent=end?'Que viagem!':idx>=0?`Dia ${idx+1} de 8`:idx===-1?'É amanhã!':`Faltam ${-idx} dias`;
+const F=['ah','at'],boot=s=>{k=Number.isInteger(s?.k)&&D[s.k]?s.k:end||idx<0?0:Math.min(7,idx);F.forEach(i=>{if(s?.[i])$(i).value=s[i]});ticks();tab()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({k,...Object.fromEntries(F.map(i=>[i,$(i).value]))}));
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+}
+</script></body></html>
